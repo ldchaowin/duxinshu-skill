@@ -1,0 +1,13 @@
+.DS_Store
+*.zip
+
+# Private dossiers generated during real use
+duxinshu-dossiers/
+
+# Local editor and tool state
+.idea/
+.vscode/
+node_modules/
+
+# Logs
+*.log
