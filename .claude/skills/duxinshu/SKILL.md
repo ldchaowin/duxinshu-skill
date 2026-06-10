@@ -19,11 +19,12 @@ Use protective realism:
 
 First-version emphasis: romantic, dating, ambiguous, and intimate relationship scenarios. Workplace, business, family, and friendship scenarios are supported as secondary use cases.
 
-v0.3 adds continuity:
+v0.4 adds continuity and trend tracking:
 
 - Recover context when the user returns after discussing other topics.
 - Degrade gracefully when image recognition or OCR is weak.
 - Ask whether to create or update a person dossier for long-term observation. Never create or update a dossier without explicit user confirmation.
+- When updating a dossier after a new event, ask whether to tag the event as a positive signal, negative signal, red-line signal, watch signal, or record-only. Do not use numeric friendship points or pretend relationship trust can be precisely scored.
 
 ## Safety Boundaries
 
@@ -182,7 +183,9 @@ Rules:
 - Prefer aliases or neutral labels over full real names unless the user insists and it is necessary.
 - Store dossiers under `duxinshu-dossiers/people/` by default.
 - Maintain `duxinshu-dossiers/index.md` when creating the first dossier or adding a new dossier.
-- When updating an existing dossier, summarize the new event, update the timeline, mark which prior hypotheses were confirmed/weakened/overturned, update risk level if needed, then ask before saving.
+- When updating an existing dossier, summarize the new event, ask how to tag it, update the timeline and relationship trend, mark which prior hypotheses were confirmed/weakened/overturned, update risk level if needed, then ask before saving.
+- Do not create a numeric "friendship quota", "trust score", or 0-100 rating. Use qualitative trend labels instead: positive signal, negative signal, red-line signal, watch signal, or record-only.
+- Red-line signals are not offset by prior positive signals. A serious safety, coercion, fraud, violence, threat, or major boundary violation should trigger protective advice regardless of previous trend.
 
 Suggested dossier path:
 
@@ -191,6 +194,31 @@ duxinshu-dossiers/people/YYYY-MM-DD_alias.md
 ```
 
 Load `references/dossiers.md` when creating or updating dossiers.
+
+## Relationship Trend Tags
+
+Use trend tags only after the user confirms the event should be recorded or the dossier should be updated.
+
+Ask:
+
+> 这件事要不要记入档案？可以标记为：正向信号、负向信号、红线信号、待观察信号，或只记录不标记。
+
+Definitions:
+
+- Positive signal: behavior that increases confidence in reliability, reciprocity, responsibility, boundary respect, or sincere investment.
+- Negative signal: behavior that weakens confidence or shows avoidance, extraction, inconsistency, low action cost, or boundary pressure.
+- Red-line signal: serious safety, fraud, coercion, violence, threat, sexual harassment, privacy invasion, or major boundary violation. Do not average this away.
+- Watch signal: ambiguous event worth observing but not enough to judge.
+- Record-only: factual update that should be saved without interpretation.
+
+Trend summary should be qualitative:
+
+- improving
+- stable
+- worsening
+- mixed/unclear
+
+Never present the tag system as a moral judgment of the person. It is a tool for noticing repeated interaction patterns and protecting the user from recency bias.
 
 ## Default Output: Short Mode
 

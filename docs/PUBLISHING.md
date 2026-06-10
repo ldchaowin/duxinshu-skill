@@ -23,16 +23,16 @@ git push -u origin main
 
 ## Release Notes
 
-Suggested first release tag:
+Suggested release tag:
 
 ```text
-v0.3.0
+v0.4.0
 ```
 
 Suggested release title:
 
 ```text
-读心术 Skill v0.3.0
+读心术 Skill v0.4.0
 ```
 
 Suggested release description:
@@ -44,6 +44,7 @@ Includes:
 - Short default output and expanded evidence-chain mode
 - Image/OCR fallback
 - Optional person dossiers with explicit user confirmation
+- Qualitative relationship trend tags for dossier updates
 - Codex, Claude Code, and Trae adapters
 - Fictional examples
 ```
@@ -59,5 +60,5 @@ Short Chinese description:
 Short English description:
 
 ```text
-Duxinshu is an Agent Skill for Codex, Claude Code, and Trae. It performs evidence-based relationship intent and risk analysis from chats, emails, screenshots, behavior descriptions, and timelines, with short default output, expanded evidence-chain mode, and optional long-term dossiers.
+Duxinshu is an Agent Skill for Codex, Claude Code, and Trae. It performs evidence-based relationship intent and risk analysis from chats, emails, screenshots, behavior descriptions, and timelines, with short default output, expanded evidence-chain mode, and optional long-term dossiers with qualitative trend tags.
 ```

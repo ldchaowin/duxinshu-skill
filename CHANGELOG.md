@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.4.0
+
+- Added qualitative relationship trend tags for dossier updates.
+- Added event labels: positive signal, negative signal, red-line signal, watch signal, and record-only.
+- Added qualitative trend states: improving, stable, worsening, mixed/unclear.
+- Explicitly avoids numeric friendship quotas, trust scores, or 0-100 relationship ratings.
+- Updated Codex, Claude Code, and Trae adapters.
+
 ## v0.3.0
 
 - Added session recovery for returning to a previous person or situation after unrelated conversation.

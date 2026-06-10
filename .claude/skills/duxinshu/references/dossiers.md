@@ -29,6 +29,7 @@ Dossiers may include:
 - Analysis summaries.
 - Risk level and hypotheses.
 - Verification history.
+- Relationship trend tags: positive signal, negative signal, red-line signal, watch signal, or record-only.
 
 Dossiers must not include:
 
@@ -85,6 +86,7 @@ Create `duxinshu-dossiers/index.md` if missing.
 ## 当前总体判断
 
 - 当前风险等级：低/中/高
+- 当前关系趋势：改善/稳定/恶化/混乱不清
 - 当前最可能意图：
 - 当前最需要防范的风险：
 - 当前建议策略：
@@ -95,9 +97,39 @@ Create `duxinshu-dossiers/index.md` if missing.
 
 ## 互动时间线
 
-| 日期 | 事件 | 对方行为 | 用户反应 | 分析备注 |
-|---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| 日期 | 事件 | 对方行为 | 用户反应 | 事件标记 | 分析备注 |
+|---|---|---|---|---|---|
+| ... | ... | ... | ... | 正向/负向/红线/待观察/只记录 | ... |
+
+## 关系趋势
+
+### 正向信号
+
+- ...
+
+### 负向信号
+
+- ...
+
+### 红线信号
+
+- ...
+
+### 待观察信号
+
+- ...
+
+### 只记录不标记
+
+- ...
+
+## 当前趋势复盘
+
+- 最近 30 天：
+- 主要改善：
+- 主要风险：
+- 是否出现重复模式：
+- 当前建议：
 
 ## 反复出现的模式
 
@@ -145,12 +177,42 @@ When the user agrees to update:
 
 1. Read the relevant dossier if available.
 2. Extract new facts from the latest material.
-3. Append to the timeline.
-4. Compare new facts against prior hypotheses.
-5. Mark hypotheses as enhanced, weakened, overturned, or still unverified.
-6. Update current risk level only if evidence justifies it.
-7. Add next verification question.
-8. Save only after the user confirms the update.
+3. Ask whether the event should be tagged as positive signal, negative signal, red-line signal, watch signal, or record-only.
+4. Append to the timeline with the selected tag.
+5. Add the event to the matching relationship trend section.
+6. Compare new facts against prior hypotheses.
+7. Mark hypotheses as enhanced, weakened, overturned, or still unverified.
+8. Update current risk level only if evidence justifies it.
+9. Update qualitative trend: improving, stable, worsening, or mixed/unclear.
+10. Add next verification question.
+11. Save only after the user confirms the update.
+
+## Trend Tag Rules
+
+Do not use numeric points, friendship quotas, or 0-100 relationship scores.
+
+Use qualitative tags:
+
+- 正向信号：提升可靠性、互惠性、责任感、边界感或真实投入的行为。
+- 负向信号：削弱信任，体现回避、索取、低行动成本、不一致或边界施压的行为。
+- 红线信号：涉及安全、诈骗、胁迫、暴力、威胁、性骚扰、隐私侵犯或重大边界破坏。红线不应被历史正向表现抵消。
+- 待观察信号：暂时模糊，值得继续观察，但证据不足以判断。
+- 只记录不标记：事实需要保存，但暂不解释。
+
+Ask the user before tagging:
+
+```markdown
+这件事要不要记入档案？可以标记为：
+
+- 正向信号
+- 负向信号
+- 红线信号
+- 待观察信号
+- 只记录不标记
+- 暂不记录
+```
+
+If the user is unsure, recommend a tag but ask for confirmation before saving.
 
 ## Update Summary To Show User
 
@@ -160,9 +222,11 @@ Before saving, show:
 我准备这样更新档案：
 
 - 新增事件：
+- 事件标记：
 - 被增强的判断：
 - 被削弱或推翻的判断：
 - 风险等级是否变化：
+- 关系趋势是否变化：
 - 下一步观察点：
 
 确认保存吗？
